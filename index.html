@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rizki Generator Tools - Brat</title>
+    <!-- Google Fonts for Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Load FFmpeg.wasm UMD via CDN officially supported for browser usage -->
+    <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
+</head>
+<body>
+
+    <!-- Animated Premium Background Glow -->
+    <div class="bg-glow-container">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <!-- Main Container Layout -->
+    <main class="app-container">
+        
+        <!-- Glassmorphism Main Card Container -->
+        <section class="main-card fade-in">
+            
+            <!-- HEADER SECTION -->
+            <header class="card-header">
+                <div class="brand-wrapper">
+                    <h1 class="brand-title">Generator Brat</h1>
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        <span class="status-text">READY</span>
+                    </div>
+                </div>
+                <p class="brand-subtitle">BY RIZKI</p>
+            </header>
+
+            <hr class="divider">
+
+            <!-- GENERATOR FORM SECTION -->
+            <form id="bratForm" class="generator-form" onsubmit="return false;">
+                
+                <!-- Input Group Text -->
+                <div class="form-group">
+                    <label for="textInput" class="form-label">Teks Untuk Brat</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="textInput" class="form-input" placeholder="Masukkan teks di sini..." autocomplete="off" required>
+                    </div>
+                </div>
+
+                <!-- Input Group Dropdown Type -->
+                <div class="form-group">
+                    <label for="typeSelect" class="form-label">Jenis Brat</label>
+                    <div class="select-wrapper">
+                        <select id="typeSelect" class="form-select">
+                            <option value="brat">Brat</option>
+                            <option value="bratvid">Bratvid</option>
+                        </select>
+                        <!-- Custom SVG Chevron Icon for Premium feel -->
+                        <span class="select-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Dynamic Processing Status Area (Spinner & Progress Bar) -->
+                <div id="processingArea" class="processing-area hidden">
+                    <div class="loading-status">
+                        <div class="spinner"></div>
+                        <span id="statusMessage">Mengirim request ke server...</span>
+                    </div>
+                    <div class="progress-container">
+                        <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Primary Action Button with Ripple Effect Layout -->
+                <button type="button" id="btnGenerate" class="btn-generate">
+                    <span class="btn-content">
+                        <!-- Lightning SVG Icon -->
+                        <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        <span class="btn-text">GENERATE BRAT</span>
+                    </span>
+                </button>
+            </form>
+
+            <!-- RESULT PREVIEW SECTION (HIDDEN BY DEFAULT) -->
+            <div id="resultSection" class="result-section scale-up hidden">
+                <hr class="divider">
+                <h3 class="preview-title">Preview Hasil</h3>
+                
+                <!-- Dynamic Media Container Wrapper -->
+                <div class="preview-card">
+                    <div id="mediaContainer" class="media-container">
+                        <!-- Dynamic Image/GIF element will be injected here via JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Action Result Buttons -->
+                <div class="action-group">
+                    <button type="button" id="btnDownload" class="btn-action btn-primary">
+                        <!-- Download SVG Icon -->
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Download
+                    </button>
+                    <button type="button" id="btnReset" class="btn-action btn-secondary">
+                        <!-- Refresh/Reset SVG Icon -->
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                        Generate Lagi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Toast Notification Container for Error Messages -->
+            <div id="toastContainer" class="toast-container"></div>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

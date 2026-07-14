@@ -1,0 +1,482 @@
+/* ==========================================================================
+   RESET & GLOBAL VARIABLES SYSTEM
+   ========================================================================== */
+:root {
+    --bg-dark: #050505;
+    --card-bg: rgba(18, 18, 18, 0.6);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-main: #f5f5f7;
+    --text-muted: #86868b;
+    --accent-glow: rgba(255, 255, 255, 0.15);
+    --status-green: #30d158;
+    --status-green-glow: rgba(48, 209, 88, 0.4);
+    --font-primary: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    padding: 20px;
+}
+
+/* ==========================================================================
+   ANIMATED AMBIENT GLOW BACKGROUND EFFECT
+   ========================================================================== */
+.bg-glow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 50%, #111 0%, #050505 100%);
+}
+
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 70%);
+    filter: blur(60px);
+    pointer-events: none;
+}
+
+.orb-1 {
+    top: -10%;
+    left: 20%;
+    width: 60vw;
+    height: 60vw;
+    animation: floatingOrbs 12s infinite alternate ease-in-out;
+}
+
+.orb-2 {
+    bottom: -10%;
+    right: 20%;
+    width: 50vw;
+    height: 50vw;
+    animation: floatingOrbs 18s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes floatingOrbs {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(4% , 8%) scale(1.15); }
+}
+
+/* ==========================================================================
+   PREMIUM GLASSMORPHISM MAIN CARD
+   ========================================================================== */
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    z-index: 10;
+}
+
+.main-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   HEADER ACTIONS & BADGES
+   ========================================================================== */
+.card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.brand-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(180deg, #ffffff 0%, #a1a1a6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(48, 209, 88, 0.1);
+    border: 1px solid rgba(48, 209, 88, 0.2);
+    padding: 6px 12px;
+    border-radius: 100px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--status-green);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--status-green-glow);
+    animation: pulseGlow 2s infinite ease-in-out;
+}
+
+.status-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--status-green);
+    letter-spacing: 0.5px;
+}
+
+.brand-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%);
+    margin: 24px 0;
+}
+
+/* ==========================================================================
+   FORM CONTROLS & UI INPUTS
+   ========================================================================== */
+.generator-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding-left: 4px;
+}
+
+.input-wrapper, .select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.form-input, .form-select {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: var(--text-main);
+    font-size: 15px;
+    font-weight: 500;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+.form-input:focus, .form-select:focus {
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.03);
+}
+
+.form-select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    padding-right: 40px;
+}
+
+.select-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+}
+
+/* ==========================================================================
+   BUTTON GENERATE WITH RIPPLE & GLOW CONSTRAINTS
+   ========================================================================== */
+.btn-generate {
+    position: relative;
+    background: #ffffff;
+    color: #000000;
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.1);
+    margin-top: 8px;
+}
+
+.btn-generate:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(255, 255, 255, 0.2);
+}
+
+.btn-generate:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn-generate:disabled {
+    background: var(--text-muted);
+    color: rgba(0,0,0,0.5);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-icon {
+    fill: currentColor;
+}
+
+/* Ripple Layer */
+.ripple {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    transform: scale(0);
+    animation: rippleEffect 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes rippleEffect {
+    to { transform: scale(4); opacity: 0; }
+}
+
+/* ==========================================================================
+   LOADING SPINNER & PROGRESS BAR PROCESSING AREA
+   ========================================================================== */
+.processing-area {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.loading-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-top-color: var(--text-main);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+#statusMessage {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.progress-container {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 100px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #86868b 0%, #ffffff 100%);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    border-radius: 100px;
+    transition: width 0.3s ease;
+}
+
+/* ==========================================================================
+   PREVIEW RESULT MEDIA CONTAINER
+   ========================================================================== */
+.result-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.preview-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+.preview-card {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.media-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.media-container img {
+    max-width: 100%;
+    max-height: 280px;
+    border-radius: 8px;
+    object-fit: contain;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.5);
+}
+
+.action-group {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-action {
+    flex: 1;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition-smooth);
+}
+
+.btn-primary {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+}
+
+.btn-primary:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+}
+
+.btn-secondary:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    color: var(--text-main);
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION ENGINE STYLE
+   ========================================================================== */
+.toast-container {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.toast {
+    background: rgba(30, 30, 30, 0.9);
+    border: 1px solid rgba(255, 77, 77, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #ff4d4d;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    animation: toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes toastIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes toastOut {
+    to { transform: translateY(-10px); opacity: 0; }
+}
+
+/* ==========================================================================
+   ANIMATIONS UTILITIES CLASSES
+   ========================================================================== */
+.fade-in { animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.scale-up { animation: scaleUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.hidden { display: none !important; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleUp { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulseGlow { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+/* ==========================================================================
+   RESPONSIVE DESIGN ADAPTATIONS (MOBILE FIRST ADHERED)
+   ========================================================================== */
+@media (max-width: 480px) {
+    body { padding: 12px; }
+    .main-card { padding: 24px 16px; border-radius: 20px; }
+    .brand-title { font-size: 24px; }
+    .btn-action { padding: 12px; font-size: 13px; }
+}
