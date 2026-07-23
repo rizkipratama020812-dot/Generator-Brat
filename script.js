@@ -7,8 +7,8 @@
 
 // Module configuration container constants
 const CONFIG = {
-    API_URL_BRAT: 'https://api.cmnty.web.id/maker/brat?text=',
-    API_URL_BRATVID: 'https://api.cmnty.web.id/maker/bratvid?text=',
+    API_URL_BRAT: 'https://api.cmnty.biz.id/maker/brat?text=',
+    API_URL_BRATVID: 'https://api.cmnty.biz.id/maker/bratvid?text=',
     FILE_NAME_IMAGE: 'Brat.png',
     FILE_NAME_VIDEO: 'Bratvid.gif'
 };
